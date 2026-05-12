@@ -1,0 +1,26 @@
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type MemoryScene = 
+ record {
+   assetKey: opt text;
+   caption: text;
+   displayOrder: nat;
+   id: nat;
+   theme: text;
+ };
+type FinaleContent = 
+ record {
+   loveLetter: text;
+   photoKey: opt text;
+ };
+service : {
+  checkAdminPassword: (password: text) -> (bool);
+  getFinaleMessage: () -> (FinaleContent) query;
+  getMemories: () -> (vec MemoryScene) query;
+  updateFinaleMessage: (loveLetter: text, password: text) -> (Result);
+  updateMemoryCaption: (sceneId: nat, caption: text, password: text) ->
+   (Result);
+}

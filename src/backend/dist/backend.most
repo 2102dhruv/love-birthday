@@ -1,0 +1,18 @@
+// Version: 1.0.0
+type FinaleContent__54464125 = {loveLetter : Text; photoKey : ?Text};
+type MemoryScene__185086121 =
+  {
+    assetKey : ?Text;
+    caption : Text;
+    displayOrder : Nat;
+    id : Nat;
+    theme : Text
+  };
+actor {
+  stable appState :
+    {
+      var adminPassword : Text;
+      var finale : FinaleContent__54464125;
+      var scenes : [MemoryScene__185086121]
+    }
+};
